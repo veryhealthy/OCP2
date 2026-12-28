@@ -1,0 +1,32 @@
+<h1>{{ id === null ? 'Add a student' : 'Modify a student' }}</h1>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p>Loading…</p>
+} @else if (!loadFailed()) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="firstName">First name</label>
+    <input id="firstName" type="text" formControlName="firstName">
+    @if (submitted && form.controls.firstName.invalid) {
+      <small class="error">First name is required (100 characters maximum)</small>
+    }
+
+    <label for="lastName">Last name</label>
+    <input id="lastName" type="text" formControlName="lastName">
+    @if (submitted && form.controls.lastName.invalid) {
+      <small class="error">Last name is required (100 characters maximum)</small>
+    }
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email">
+    @if (submitted && form.controls.email.invalid) {
+      <small class="error">A valid email is required</small>
+    }
+
+    <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+  </form>
+}
+<p><a routerLink="/students">Back to the list</a></p>

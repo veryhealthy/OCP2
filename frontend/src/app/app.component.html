@@ -1,1 +1,13 @@
-<router-outlet/>
+<nav>
+  <strong>Library</strong>
+  @if (authService.isLoggedIn()) {
+    <a routerLink="/students">Students</a>
+    <button type="button" (click)="logout()">Log out</button>
+  } @else {
+    <a routerLink="/login">Log in</a>
+    <a routerLink="/register">Register</a>
+  }
+</nav>
+<main>
+  <router-outlet/>
+</main>

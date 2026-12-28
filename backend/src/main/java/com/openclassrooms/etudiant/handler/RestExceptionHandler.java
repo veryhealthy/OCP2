@@ -2,16 +2,19 @@ package com.openclassrooms.etudiant.handler;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-import java.nio.file.AccessDeniedException;
 import java.time.LocalDateTime;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
@@ -44,11 +47,33 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
 
+    @ExceptionHandler(value = {ResourceNotFoundException.class})
+    protected ResponseEntity<Object> handleNotFound(ResourceNotFoundException exception, WebRequest request) {
+        logError(exception);
+        return handleExceptionInternal(exception, getErrorDetails(exception, request), new HttpHeaders(),
+                HttpStatus.NOT_FOUND, request);
+    }
+
+    /** Triggered when @Valid rejects a request body: tell the client which fields are wrong. */
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException exception,
+                                                                  HttpHeaders headers, HttpStatusCode status,
+                                                                  WebRequest request) {
+        String message = exception.getBindingResult().getFieldErrors().stream()
+                .map(error -> error.getField() + " " + error.getDefaultMessage())
+                .sorted()
+                .collect(Collectors.joining(", "));
+        ErrorDetails body = new ErrorDetails(LocalDateTime.now(), message, request.getDescription(false));
+        return handleExceptionInternal(exception, body, headers, status, request);
+    }
+
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(value = {Exception.class})
-    protected ResponseEntity<Object> handleException(RuntimeException runtimeException, WebRequest request) {
-        logError(runtimeException);
-        return handleExceptionInternal(runtimeException, "Internal Server error", new HttpHeaders(),
+    protected ResponseEntity<Object> handleUnexpected(Exception exception, WebRequest request) {
+        logError(exception);
+        ErrorDetails body = new ErrorDetails(LocalDateTime.now(), "Internal Server error",
+                request.getDescription(false));
+        return handleExceptionInternal(exception, body, new HttpHeaders(),
                 HttpStatus.INTERNAL_SERVER_ERROR, request);
     }
 

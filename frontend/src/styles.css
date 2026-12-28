@@ -1,4 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* Global styles: the only CSS of the application */
+body { max-width: 700px; margin: 0 auto; padding: 1rem; font-family: sans-serif; }
+nav { display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: .5rem; }
+nav button { margin-left: auto; }
+label { display: block; margin-top: .75rem; }
+input { display: block; width: 100%; max-width: 300px; padding: .3rem; }
+button { margin-top: .75rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .3rem; border-bottom: 1px solid #ddd; }
+td a { margin-right: .5rem; }
+td button { margin: 0; }
+.error { color: #b00020; }
+.success { color: #1b6e20; }

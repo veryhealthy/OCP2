@@ -1,0 +1,19 @@
+<h1>Student</h1>
+
+@if (loading()) {
+  <p>Loading…</p>
+}
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+@if (student(); as s) {
+  <dl>
+    <dt>First name</dt><dd>{{ s.firstName }}</dd>
+    <dt>Last name</dt><dd>{{ s.lastName }}</dd>
+    <dt>Email</dt><dd>{{ s.email }}</dd>
+    <dt>Created</dt><dd>{{ s.createdAt | date: 'medium' }}</dd>
+    <dt>Last modified</dt><dd>{{ s.updatedAt | date: 'medium' }}</dd>
+  </dl>
+  <a [routerLink]="['/students', s.id, 'edit']">Edit</a>
+}
+<p><a routerLink="/students">Back to the list</a></p>

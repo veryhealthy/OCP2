@@ -1,6 +1,8 @@
 package com.openclassrooms.etudiant.service;
 
+import com.openclassrooms.etudiant.dto.RegisterDTO;
 import com.openclassrooms.etudiant.entities.User;
+import com.openclassrooms.etudiant.mapper.UserDtoMapper;
 import com.openclassrooms.etudiant.repository.UserRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -29,6 +31,8 @@ public class UserServiceTest {
     private UserRepository userRepository;
     @Mock
     private PasswordEncoder passwordEncoder;
+    @Mock
+    private UserDtoMapper userDtoMapper;
     @InjectMocks
     private UserService userService;
 
@@ -47,37 +51,37 @@ public class UserServiceTest {
     @Test
     public void test_create_already_exist_user_throws_IllegalArgumentException() {
         // GIVEN
+        RegisterDTO registerDTO = new RegisterDTO();
         User user = new User();
-        user.setFirstName(FIRST_NAME);
-        user.setLastName(LAST_NAME);
         user.setLogin(LOGIN);
-        user.setPassword(PASSWORD);
-        when(passwordEncoder.encode(PASSWORD)).thenReturn(PASSWORD);
-        when(userRepository.findByLogin(any())).thenReturn(Optional.of(user));
+        when(userDtoMapper.toEntity(registerDTO)).thenReturn(user);
+        when(userRepository.findByLogin(LOGIN)).thenReturn(Optional.of(user));
 
         // THEN
         Assertions.assertThrows(IllegalArgumentException.class,
-                () -> userService.register(user));
+                () -> userService.register(registerDTO));
     }
 
     @Test
     public void test_create_user() {
         // GIVEN
+        RegisterDTO registerDTO = new RegisterDTO();
         User user = new User();
         user.setFirstName(FIRST_NAME);
         user.setLastName(LAST_NAME);
         user.setLogin(LOGIN);
         user.setPassword(PASSWORD);
-        when(passwordEncoder.encode(PASSWORD)).thenReturn(PASSWORD);
-        when(userRepository.findByLogin(any())).thenReturn(Optional.empty());
+        when(userDtoMapper.toEntity(registerDTO)).thenReturn(user);
+        when(passwordEncoder.encode(PASSWORD)).thenReturn("HASH");
+        when(userRepository.findByLogin(LOGIN)).thenReturn(Optional.empty());
 
         // WHEN
-        userService.register(user);
+        userService.register(registerDTO);
 
         // THEN
         ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
         verify(userRepository).save(userCaptor.capture());
-        assertThat(userCaptor.getValue()).isEqualTo(user);
+        assertThat(userCaptor.getValue().getPassword()).isEqualTo("HASH");
     }
 
     @Test

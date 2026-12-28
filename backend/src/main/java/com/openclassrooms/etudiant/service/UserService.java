@@ -1,6 +1,8 @@
 package com.openclassrooms.etudiant.service;
 
+import com.openclassrooms.etudiant.dto.RegisterDTO;
 import com.openclassrooms.etudiant.entities.User;
+import com.openclassrooms.etudiant.mapper.UserDtoMapper;
 import com.openclassrooms.etudiant.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -20,10 +22,12 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final UserDtoMapper userDtoMapper;
 
-    public void register(User user) {
-        Assert.notNull(user, "User must not be null");
+    public void register(RegisterDTO registerDTO) {
+        Assert.notNull(registerDTO, "User must not be null");
         log.info("Registering new user");
+        User user = userDtoMapper.toEntity(registerDTO);
 
         Optional<User> optionalUser = userRepository.findByLogin(user.getLogin());
         if (optionalUser.isPresent()) {

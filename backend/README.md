@@ -16,6 +16,12 @@ Backend qui gère les APIs des utilisateurs de la bibliothèque et les CRUD des 
     -> Maven 3.9.3 (https://archive.apache.org/dist/maven/maven-3/3.9.3/binaries/) ou plus
 
 ## Démarrage du backend
+
+> **First time only:** create the `.env` file (database credentials + JWT signing secret), otherwise the application does not start:
+> ```
+> cp .example.env .env    # then set JWT_SECRET, for example with: openssl rand -hex 32
+> ```
+> Without a local Maven, use `./mvnw` instead of `mvn`.
 Pour démarrer le projet backend, il faut : 
 - avoir démarré Docker-Desktop sur votre poste de travail local.
 - dans une console, se placer à la racine du projet et exécuter la commande Maven suivante :
@@ -112,11 +118,12 @@ mvn clean test
 ## Fonctionnalités portées
 
     - API de création d'un utilisateur (agent de la bibliothèque)
-    - API d'authentification d'un utilisateur (à faire)
-    - APIs CRUD des étudiants de la bibliothèque (à faire)
+    - API d'authentification d'un utilisateur (JWT)
+    - APIs CRUD des étudiants de la bibliothèque
 
 
 ## Écrans ou blocs concernés
-    - Ecran xxx
-    - Ecran xxx
-    - Ecran xxx
+    - Login, Register
+    - Students: list, detail, add / modify form
+
+See [REVIEW.md](../REVIEW.md) for the detailed explanation of the whole application.

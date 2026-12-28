@@ -1,0 +1,24 @@
+<h1>Log in</h1>
+
+@if (success()) {
+  <p class="success">{{ success() }}</p>
+}
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="login">Login</label>
+  <input id="login" type="text" formControlName="login">
+  @if (submitted && form.controls.login.invalid) {
+    <small class="error">Login is required</small>
+  }
+
+  <label for="password">Password</label>
+  <input id="password" type="password" formControlName="password">
+  @if (submitted && form.controls.password.invalid) {
+    <small class="error">Password is required</small>
+  }
+
+  <button type="submit" [disabled]="loading()">{{ loading() ? 'Logging in…' : 'Log in' }}</button>
+</form>
