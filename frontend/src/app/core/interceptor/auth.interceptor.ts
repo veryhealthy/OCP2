@@ -23,7 +23,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
         authService.logout();
-        router.navigate(['/login'], { state: { message: 'Your session has expired, please log in again.' } });
+        router.navigate(['/login'], { state: { message: 'Session expiré, connectez-vous encore' } });
       }
       return throwError(() => error);
     })
