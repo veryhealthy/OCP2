@@ -42,7 +42,7 @@ export class RegisterComponent {
     this.userService.register(registerUser)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => this.router.navigate(['/login'], { state: { message: 'Account created, you can log in.' } }),
+        next: () => this.router.navigate(['/login'], { state: { message: 'Compte créé, vous pouvez vous connecter' } }),
         error: (error: HttpErrorResponse) => {
           this.error.set(errorMessage(error));
           this.loading.set(false);
